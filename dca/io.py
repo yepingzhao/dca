@@ -93,6 +93,10 @@ def normalize(adata, filter_min_counts=True, size_factors=True, normalize_input=
 
     if size_factors or normalize_input or logtrans_input:
         adata.raw = adata.copy()
+        if sp.sparse.issparse(adata.X):
+            adata.X = adata.X.astype(np.float32)
+        else:
+            adata.X = adata.X.astype(np.float32, copy=False)
     else:
         adata.raw = adata
 

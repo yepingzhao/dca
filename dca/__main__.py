@@ -122,6 +122,30 @@ def parse_args():
                         help='Perform denoising only for the subset of genes '
                              'in the given file. Gene names should be line '
                              'separated.')
+    parser.add_argument('--mae-layer', dest='mae_layer', type=str, default=None,
+                        help='Compute supervised DCA MAE diagnostics against '
+                             'the given h5ad layer, for example "source". '
+                             '(default: disabled)')
+    parser.add_argument('--mae-viz', dest='mae_viz',
+                        action='store_true',
+                        help='Save DCA MAE multi-view PNG diagnostics. Requires '
+                             '--mae-layer. (default: False)')
+    parser.add_argument('--mae-pca-components', dest='mae_pca_components',
+                        type=int, default=50,
+                        help='Number of PCA components used for DCA MAE UMAP '
+                             'visualization. (default: 50)')
+    parser.add_argument('--mae-umap-neighbors', dest='mae_umap_neighbors',
+                        type=int, default=15,
+                        help='Number of neighbors used for DCA MAE UMAP '
+                             'visualization. (default: 15)')
+    parser.add_argument('--mae-random-state', dest='mae_random_state',
+                        type=int, default=42,
+                        help='Random seed used for DCA MAE visualization. '
+                             '(default: 42)')
+    parser.add_argument('--mae-output-subdir', dest='mae_output_subdir',
+                        type=str, default='dca_mae',
+                        help='Subdirectory under outputdir for DCA MAE outputs. '
+                             '(default: dca_mae)')
 
     parser.set_defaults(transpose=False,
                         testsplit=False,
@@ -133,6 +157,7 @@ def parse_args():
                         hyper=False,
                         debug=False,
                         tensorboard=False,
+                        mae_viz=False,
                         loginput=True)
 
     return parser.parse_args()

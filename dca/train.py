@@ -22,7 +22,6 @@ import random
 
 from . import io
 from .network import AE_types
-from .hyper import hyper
 
 import numpy as np
 import tensorflow as tf
@@ -118,6 +117,8 @@ def train_with_args(args):
 
     # do hyperpar optimization and exit
     if args.hyper:
+        from .hyper import hyper
+
         hyper(args)
         return
 
@@ -188,4 +189,23 @@ def train_with_args(args):
         predict_columns = adata.var_names
 
     net.predict(adata, mode='full', return_info=True)
+    if args.mae_layer:
+        from .mae_viz import build_dca_mae_diagnostics, save_dca_mae_outputs
+
+        diagnostics, summary, figures = build_dca_mae_diagnostics(
+            adata,
+            adata.X,
+            target_layer=args.mae_layer,
+            gene_names=np.asarray(predict_columns, dtype=str),
+            make_viz=args.mae_viz,
+            pca_components=args.mae_pca_components,
+            umap_neighbors=args.mae_umap_neighbors,
+            random_state=args.mae_random_state,
+        )
+        save_dca_mae_outputs(
+            os.path.join(args.outputdir, args.mae_output_subdir),
+            diagnostics,
+            summary,
+            figures,
+        )
     net.write(adata, args.outputdir, mode='full', colnames=predict_columns)

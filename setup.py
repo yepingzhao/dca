@@ -14,6 +14,8 @@ setup(
                       'six>=1.10.0',
                       'scikit-learn',
                       'scanpy',
+                      'leidenalg',
+                      'igraph',
                       'kopt',
                       'pandas' #for preprocessing
                       ],

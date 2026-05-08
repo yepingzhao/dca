@@ -2,6 +2,17 @@ import numpy as np
 import scanpy as sc
 
 from .api import dca
+from .io import normalize
+
+
+def test_normalize_accepts_integer_counts():
+    adata = sc.AnnData(np.array([[1, 2, 0], [3, 0, 1]], dtype=np.int64))
+
+    normalize(adata, filter_min_counts=False)
+
+    assert adata.X.dtype.kind == 'f'
+    assert 'size_factors' in adata.obs
+    assert np.all(np.isfinite(adata.obs['size_factors']))
 
 def test_api():
     adata = sc.datasets.paul15()
